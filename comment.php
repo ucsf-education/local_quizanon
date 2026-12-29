@@ -112,7 +112,7 @@ echo $output->review_summary_table($summarydata, 0);
 echo '<form method="post" class="mform" id="manualgradingform" action="' .
         $CFG->wwwroot . '/local/quizanon/comment.php">';
 echo $attemptobj->render_question_for_commenting($slot);
-// Coding standards: @codingStandardsIgnoreStart
+/* @codingStandardsIgnoreStart */
 echo '<div>
     <input type="hidden" name="attempt" value="' . s($attemptobj->get_attemptid()) . '" />
     <input type="hidden" name="slot" value="' . s($slot) . '" />
@@ -129,7 +129,7 @@ echo '<div>
         </div>
     </div>
 </fieldset>';
-// Coding standards: @codingStandardsIgnoreEnd
+/* @codingStandardsIgnoreEnd */
 echo '</form>';
 $PAGE->requires->js_init_call('M.mod_quiz.init_comment_popup', null, false, quiz_get_js_module());
 
