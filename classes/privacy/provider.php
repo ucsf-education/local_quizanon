@@ -24,6 +24,7 @@
  */
 
 namespace local_quizanon\privacy;
+
 use core_privacy\local\metadata\collection;
 
 /**
