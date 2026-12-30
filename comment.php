@@ -112,26 +112,24 @@ echo $output->review_summary_table($summarydata, 0);
 echo '<form method="post" class="mform" id="manualgradingform" action="' .
         $CFG->wwwroot . '/local/quizanon/comment.php">';
 echo $attemptobj->render_question_for_commenting($slot);
-// @codingStandardsIgnoreStart
-?>
-<div>
-    <input type="hidden" name="attempt" value="<?php echo $attemptobj->get_attemptid(); ?>" />
-    <input type="hidden" name="slot" value="<?php echo $slot; ?>" />
-    <input type="hidden" name="slots" value="<?php echo $slot; ?>" />
-    <input type="hidden" name="sesskey" value="<?php echo sesskey(); ?>" />
+// phpcs:disable
+echo '<div>
+    <input type="hidden" name="attempt" value="' . s($attemptobj->get_attemptid()) . '" />
+    <input type="hidden" name="slot" value="' . s($slot) . '" />
+    <input type="hidden" name="slots" value="' . s($slot) . '" />
+    <input type="hidden" name="sesskey" value="' . s(sesskey()) . '" />
 </div>
 <fieldset class="hidden">
     <div>
         <div class="fitem fitem_actionbuttons fitem_fsubmit mt-3">
             <fieldset class="felement fsubmit">
-                <input id="id_submitbutton" type="submit" name="submit" class="btn btn-primary" value="<?php
-                        print_string('save', 'quiz'); ?>"/>
+                <input id="id_submitbutton" type="submit" name="submit" class="btn btn-primary" value="' .
+                    s(get_string('save', 'quiz')) . '" />
             </fieldset>
         </div>
     </div>
-</fieldset>
-<?php
-// @codingStandardsIgnoreEnd
+</fieldset>';
+// phpcs:enable
 echo '</form>';
 $PAGE->requires->js_init_call('M.mod_quiz.init_comment_popup', null, false, quiz_get_js_module());
 
